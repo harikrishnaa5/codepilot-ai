@@ -12,6 +12,7 @@ import {
 } from "@/constants/interactive-demo";
 import { useTypewriter } from "@/hooks/use-typewriter";
 import { defaultTransition } from "@/lib/animations";
+import { sectionHeadingId } from "@/lib/section-utils";
 import { cn } from "@/lib/utils";
 import type { DemoPrompt } from "@/types";
 
@@ -50,9 +51,10 @@ export function InteractiveDemoSection() {
   );
 
   return (
-    <Section id={INTERACTIVE_DEMO_SECTION.id}>
+    <Section id={INTERACTIVE_DEMO_SECTION.id} labelledBy={sectionHeadingId(INTERACTIVE_DEMO_SECTION.id)}>
       <Container>
         <SectionHeader
+          headingId={sectionHeadingId(INTERACTIVE_DEMO_SECTION.id)}
           title={INTERACTIVE_DEMO_SECTION.title}
           description={INTERACTIVE_DEMO_SECTION.description}
         />
@@ -114,11 +116,13 @@ interface PromptSelectorProps {
 
 function PromptSelector({ prompts, selectedId, onSelect }: PromptSelectorProps) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-2" role="tablist" aria-label="Demo prompt types">
       {prompts.map((prompt) => (
         <button
           key={prompt.id}
           type="button"
+          role="tab"
+          aria-selected={selectedId === prompt.id}
           onClick={() => onSelect(prompt)}
           className={cn(
             "rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors",
@@ -203,23 +207,24 @@ function ResponsePanel({
             <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
               <Bot className="size-3.5" />
             </span>
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1" aria-live="polite" aria-atomic="true">
               {isGenerating ? (
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Loader2 className="size-4 animate-spin text-primary" />
+                  <Loader2 className="size-4 animate-spin text-primary" aria-hidden="true" />
                   Analyzing your code…
                 </div>
               ) : (
-                <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed">
+                <div className="whitespace-pre-wrap text-sm leading-relaxed">
                   {displayedText}
                   {isTyping && (
                     <motion.span
                       animate={{ opacity: [1, 0] }}
                       transition={{ duration: 0.5, repeat: Infinity }}
                       className="ml-0.5 inline-block h-4 w-0.5 translate-y-0.5 bg-primary"
+                      aria-hidden="true"
                     />
                   )}
-                </pre>
+                </div>
               )}
             </div>
           </div>

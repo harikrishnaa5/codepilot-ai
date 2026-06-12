@@ -14,7 +14,6 @@ export const FEATURES: FeatureItem[] = [
     description:
       "Catch bugs, security issues, and style violations before they reach production with context-aware PR analysis.",
     icon: "git-pull-request",
-    bentoSize: "large",
     highlights: ["Instant PR feedback", "Security scanning", "Custom rule sets"],
   },
   {
@@ -23,7 +22,6 @@ export const FEATURES: FeatureItem[] = [
     description:
       "Auto-generate API docs, README sections, and inline comments from your codebase structure.",
     icon: "file-text",
-    bentoSize: "medium",
     highlights: ["API reference", "Changelog drafts"],
   },
   {
@@ -32,7 +30,6 @@ export const FEATURES: FeatureItem[] = [
     description:
       "Track velocity, review turnaround, and code health metrics across your entire organization.",
     icon: "users",
-    bentoSize: "medium",
     highlights: ["Velocity trends", "Review metrics"],
   },
   {
@@ -41,14 +38,6 @@ export const FEATURES: FeatureItem[] = [
     description:
       "Find functions, patterns, and dependencies across millions of lines with natural language queries.",
     icon: "search",
-    bentoSize: "wide",
     highlights: ["Semantic code search", "Cross-repo indexing", "Instant results"],
   },
 ];
-
-export const BENTO_GRID_CLASSES: Record<FeatureItem["bentoSize"], string> = {
-  large: "md:col-span-2 md:row-span-2 lg:col-span-3 lg:row-span-2",
-  medium: "md:col-span-1 lg:col-span-3",
-  wide: "md:col-span-2 lg:col-span-6",
-  tall: "md:col-span-1 md:row-span-2 lg:col-span-2 lg:row-span-2",
-};

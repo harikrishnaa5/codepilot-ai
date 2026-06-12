@@ -1,25 +1,9 @@
-"use client";
-
-import {
-  FileText,
-  GitPullRequest,
-  Search,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
+import { getIcon } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import type { FeatureCardProps } from "@/types";
 
-const iconMap: Record<string, LucideIcon> = {
-  "git-pull-request": GitPullRequest,
-  "file-text": FileText,
-  users: Users,
-  search: Search,
-};
-
 export function FeatureCard({ feature, className }: FeatureCardProps) {
-  const Icon = iconMap[feature.icon];
-  const isLarge = feature.bentoSize === "large";
+  const Icon = getIcon(feature.icon);
 
   return (
     <article
@@ -32,42 +16,16 @@ export function FeatureCard({ feature, className }: FeatureCardProps) {
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-violet-500/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
       <div className="relative flex flex-1 flex-col">
-        {Icon && (
-          <span
-            className={cn(
-              "flex shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary",
-              isLarge ? "size-12" : "size-10",
-            )}
-          >
-            <Icon className={cn(isLarge ? "size-6" : "size-5")} />
-          </span>
-        )}
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+          <Icon className="size-5" aria-hidden="true" />
+        </span>
 
-        <h3
-          className={cn(
-            "mt-4 font-semibold tracking-tight",
-            isLarge ? "text-xl sm:text-2xl" : "text-lg",
-          )}
-        >
-          {feature.title}
-        </h3>
+        <h3 className="mt-4 text-lg font-semibold tracking-tight">{feature.title}</h3>
 
-        <p
-          className={cn(
-            "mt-2 text-muted-foreground",
-            isLarge ? "text-sm sm:text-base" : "text-sm",
-          )}
-        >
-          {feature.description}
-        </p>
+        <p className="mt-2 text-sm text-muted-foreground">{feature.description}</p>
 
         {feature.highlights && feature.highlights.length > 0 && (
-          <ul
-            className={cn(
-              "mt-auto flex flex-wrap gap-2 pt-4",
-              isLarge && "sm:pt-6",
-            )}
-          >
+          <ul className="mt-auto flex flex-wrap gap-2 pt-4">
             {feature.highlights.map((highlight) => (
               <li
                 key={highlight}

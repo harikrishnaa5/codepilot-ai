@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { IconName } from "@/lib/icons";
 
 export interface BaseComponentProps {
   className?: string;
@@ -36,6 +37,7 @@ export interface SectionProps extends BaseComponentProps {
   id?: string;
   as?: "section" | "div";
   variant?: "default" | "muted" | "gradient";
+  labelledBy?: string;
 }
 
 export interface ContainerProps extends BaseComponentProps {
@@ -50,7 +52,7 @@ export interface HeroButton {
   label: string;
   href: string;
   variant: HeroButtonVariant;
-  icon?: string;
+  icon?: IconName;
 }
 
 export type FloatingCardPosition =
@@ -64,7 +66,7 @@ export interface FloatingCardData {
   title: string;
   value: string;
   description?: string;
-  icon: string;
+  icon: IconName;
   position: FloatingCardPosition;
   animationDelay: number;
 }
@@ -81,14 +83,11 @@ export interface FloatingCardsProps {
   className?: string;
 }
 
-export type BentoSize = "large" | "medium" | "wide" | "tall";
-
 export interface FeatureItem {
   id: string;
   title: string;
   description: string;
-  icon: string;
-  bentoSize: BentoSize;
+  icon: IconName;
   highlights?: string[];
 }
 
@@ -108,7 +107,7 @@ export type MetricTrend = "up" | "down" | "neutral";
 export interface DashboardNavItem {
   id: string;
   label: string;
-  icon: string;
+  icon: IconName;
   active?: boolean;
 }
 
@@ -118,7 +117,7 @@ export interface DashboardMetric {
   value: string;
   change: string;
   trend: MetricTrend;
-  icon: string;
+  icon: IconName;
 }
 
 export interface ChartSeries {
@@ -184,4 +183,5 @@ export interface SectionHeaderProps extends BaseComponentProps {
   description?: string;
   align?: "center" | "left";
   as?: "h2" | "h3";
+  headingId?: string;
 }

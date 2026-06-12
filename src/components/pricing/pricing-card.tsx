@@ -1,6 +1,5 @@
-"use client";
-
 import { Check, Sparkles } from "lucide-react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -29,6 +28,11 @@ function getPriceSuffix(plan: PricingCardProps["plan"], interval: BillingInterva
   return interval === "monthly" ? "/month" : "/month, billed yearly";
 }
 
+function getCtaHref(planId: string): string {
+  if (planId === "enterprise") return "#cta";
+  return "#pricing";
+}
+
 export function PricingCard({ plan, interval, className }: PricingCardProps) {
   const price = formatPrice(plan, interval);
   const suffix = getPriceSuffix(plan, interval);
@@ -46,7 +50,7 @@ export function PricingCard({ plan, interval, className }: PricingCardProps) {
       {plan.recommended && (
         <div className="absolute -top-3 left-1/2 -translate-x-1/2">
           <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-primary to-violet-600 px-3 py-1 text-xs font-semibold text-primary-foreground shadow-md">
-            <Sparkles className="size-3" />
+            <Sparkles className="size-3" aria-hidden="true" />
             Recommended
           </span>
         </div>
@@ -78,8 +82,8 @@ export function PricingCard({ plan, interval, className }: PricingCardProps) {
       </CardContent>
 
       <CardFooter>
-        <Button variant={plan.ctaVariant} className="w-full" size="lg">
-          {plan.cta}
+        <Button variant={plan.ctaVariant} className="w-full" size="lg" asChild>
+          <Link href={getCtaHref(plan.id)}>{plan.cta}</Link>
         </Button>
       </CardFooter>
     </Card>

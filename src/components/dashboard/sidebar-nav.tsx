@@ -1,25 +1,8 @@
 "use client";
 
-import {
-  BarChart3,
-  FileText,
-  GitPullRequest,
-  LayoutDashboard,
-  Search,
-  Settings,
-  type LucideIcon,
-} from "lucide-react";
+import { getIcon } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import type { BaseComponentProps, DashboardNavItem } from "@/types";
-
-const iconMap: Record<string, LucideIcon> = {
-  "layout-dashboard": LayoutDashboard,
-  "git-pull-request": GitPullRequest,
-  "file-text": FileText,
-  "bar-chart-3": BarChart3,
-  search: Search,
-  settings: Settings,
-};
 
 interface SidebarNavProps extends BaseComponentProps {
   items: DashboardNavItem[];
@@ -30,7 +13,7 @@ export function SidebarNav({ items, collapsed = false, className }: SidebarNavPr
   return (
     <nav className={cn("flex flex-col gap-1", className)} aria-label="Dashboard navigation">
       {items.map((item) => {
-        const Icon = iconMap[item.icon];
+        const Icon = getIcon(item.icon);
 
         return (
           <button
@@ -45,7 +28,7 @@ export function SidebarNav({ items, collapsed = false, className }: SidebarNavPr
             )}
             aria-current={item.active ? "page" : undefined}
           >
-            {Icon && <Icon className="size-4 shrink-0" />}
+            <Icon className="size-4 shrink-0" aria-hidden="true" />
             {!collapsed && <span className="truncate">{item.label}</span>}
           </button>
         );

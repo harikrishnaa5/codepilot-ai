@@ -49,6 +49,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border/50 bg-muted/20" aria-label="Site footer">
       <Container className="py-12 sm:py-16">
+        <h2 className="sr-only">Footer</h2>
         <div className="grid gap-10 lg:grid-cols-6">
           <div className="lg:col-span-2">
             <Link
@@ -86,7 +87,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-4">
             {footerGroups.map((group) => (
               <div key={group.title}>
-                <h3 className="text-sm font-semibold">{group.title}</h3>
+                <p className="text-sm font-semibold">{group.title}</p>
                 <ul className="mt-4 space-y-3">
                   {group.links.map((link) => (
                     <li key={link.label}>
@@ -106,7 +107,7 @@ export function Footer() {
 
         <div className="mt-12 rounded-xl border border-border/40 bg-card/50 p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
           <div className="sm:max-w-md">
-            <h3 className="text-sm font-semibold">Stay in the loop</h3>
+            <p className="text-sm font-semibold">Stay in the loop</p>
             <p className="mt-1 text-sm text-muted-foreground">
               Get product updates and engineering tips delivered to your inbox.
             </p>

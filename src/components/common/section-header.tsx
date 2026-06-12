@@ -7,6 +7,7 @@ export function SectionHeader({
   description,
   align = "center",
   as: Heading = "h2",
+  headingId,
   className,
   children,
 }: SectionHeaderProps) {
@@ -18,7 +19,10 @@ export function SectionHeader({
         className,
       )}
     >
-      <Heading className="text-3xl font-bold tracking-tight sm:text-4xl">
+      <Heading
+        id={headingId}
+        className="text-3xl font-bold tracking-tight sm:text-4xl"
+      >
         {title}
       </Heading>
       {description && (

@@ -3,15 +3,17 @@
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
-import { useMounted } from "@/hooks";
+import { useMounted } from "@/hooks/use-mounted";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useMounted();
+  const isDark = resolvedTheme === "dark";
+  const label = isDark ? "Switch to light mode" : "Switch to dark mode";
 
   if (!mounted) {
     return (
-      <Button variant="ghost" size="icon" aria-label="Toggle theme">
+      <Button variant="ghost" size="icon" aria-label="Switch theme">
         <span className="size-4" />
       </Button>
     );
@@ -21,13 +23,13 @@ export function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon"
-      aria-label="Toggle theme"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      aria-label={label}
+      onClick={() => setTheme(isDark ? "light" : "dark")}
     >
-      {resolvedTheme === "dark" ? (
-        <Sun className="size-4" />
+      {isDark ? (
+        <Sun className="size-4" aria-hidden="true" />
       ) : (
-        <Moon className="size-4" />
+        <Moon className="size-4" aria-hidden="true" />
       )}
     </Button>
   );

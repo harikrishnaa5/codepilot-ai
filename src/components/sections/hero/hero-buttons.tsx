@@ -1,18 +1,13 @@
 "use client";
 
-import { ArrowRight, Play } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { HERO_BUTTONS } from "@/constants/hero";
 import { defaultTransition } from "@/lib/animations";
+import { getIcon } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import type { HeroButtonsProps } from "@/types";
-
-const iconMap = {
-  "arrow-right": ArrowRight,
-  play: Play,
-} as const;
 
 export function HeroButtons({ className }: HeroButtonsProps) {
   return (
@@ -26,7 +21,7 @@ export function HeroButtons({ className }: HeroButtonsProps) {
       )}
     >
       {HERO_BUTTONS.map((button) => {
-        const Icon = button.icon ? iconMap[button.icon as keyof typeof iconMap] : null;
+        const Icon = button.icon ? getIcon(button.icon) : null;
         const isPrimary = button.variant === "primary";
 
         return (
@@ -41,9 +36,9 @@ export function HeroButtons({ className }: HeroButtonsProps) {
             asChild
           >
             <Link href={button.href}>
-              {!isPrimary && Icon && <Icon className="size-4 fill-current" />}
+              {!isPrimary && Icon && <Icon className="size-4 fill-current" aria-hidden="true" />}
               {button.label}
-              {isPrimary && Icon && <Icon className="size-4" />}
+              {isPrimary && Icon && <Icon className="size-4" aria-hidden="true" />}
             </Link>
           </Button>
         );

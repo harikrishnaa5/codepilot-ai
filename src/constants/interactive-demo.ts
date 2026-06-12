@@ -4,7 +4,7 @@ export const INTERACTIVE_DEMO_SECTION = {
   id: "demo",
   title: "See CodePilot in action",
   description:
-    "Try our AI assistant — no signup required. Click Generate to watch it analyze code in real time.",
+    "Try our AI assistant - no signup required. Click Generate to watch it analyze code in real time.",
 } as const;
 
 export const DEMO_PROMPTS: DemoPrompt[] = [

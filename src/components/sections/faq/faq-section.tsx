@@ -6,12 +6,16 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { FAQ_ITEMS, FAQ_SECTION } from "@/constants/faq";
+import { sectionHeadingId } from "@/lib/section-utils";
 
 export function FAQSection() {
+  const headingId = sectionHeadingId(FAQ_SECTION.id);
+
   return (
-    <Section id={FAQ_SECTION.id}>
+    <Section id={FAQ_SECTION.id} labelledBy={headingId}>
       <Container size="md">
         <SectionHeader
+          headingId={headingId}
           title={FAQ_SECTION.title}
           description={FAQ_SECTION.description}
         />

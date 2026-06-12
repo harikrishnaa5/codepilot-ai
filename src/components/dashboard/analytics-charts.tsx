@@ -17,7 +17,7 @@ import {
   CODE_QUALITY_DATA,
   REVIEW_ACTIVITY_DATA,
 } from "@/constants/dashboard";
-import { useMounted } from "@/hooks";
+import { useMounted } from "@/hooks/use-mounted";
 import type { ChartSeries } from "@/types";
 import { ChartWrapper } from "./chart-wrapper";
 

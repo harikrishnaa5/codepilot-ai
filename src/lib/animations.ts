@@ -1,5 +1,5 @@
 import type { Variants } from "framer-motion";
-import { ANIMATION } from "@/constants";
+import { ANIMATION } from "@/constants/animation";
 import type { AnimationVariant } from "@/types";
 
 export const fadeIn: Variants = {

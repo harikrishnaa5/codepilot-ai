@@ -1,25 +1,12 @@
 "use client";
 
-import {
-  Activity,
-  FileText,
-  GitPullRequest,
-  ShieldCheck,
-  TrendingUp,
-  type LucideIcon,
-} from "lucide-react";
+import { Activity } from "lucide-react";
 import { motion } from "framer-motion";
 import { FLOATING_CARDS, FLOATING_CARD_POSITIONS, HERO_DASHBOARD } from "@/constants/hero";
 import { defaultTransition } from "@/lib/animations";
+import { getIcon } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import type { FloatingCardsProps } from "@/types";
-
-const iconMap: Record<string, LucideIcon> = {
-  "shield-check": ShieldCheck,
-  "file-text": FileText,
-  "trending-up": TrendingUp,
-  "git-pull-request": GitPullRequest,
-};
 
 const floatAnimations = [
   "animate-float",
@@ -65,7 +52,7 @@ interface FloatingCardItemProps {
 }
 
 function FloatingCardItem({ card, className }: FloatingCardItemProps) {
-  const Icon = iconMap[card.icon];
+  const Icon = getIcon(card.icon);
 
   return (
     <motion.div
@@ -88,7 +75,7 @@ function FloatingCardItem({ card, className }: FloatingCardItemProps) {
           </div>
           {Icon && (
             <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-              <Icon className="size-4" />
+              <Icon className="size-4" aria-hidden="true" />
             </span>
           )}
         </div>

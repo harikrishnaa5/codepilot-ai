@@ -1,4 +1,5 @@
 export * from "./site";
+export * from "./animation";
 export * from "./hero";
 export * from "./features";
 export * from "./interactive-demo";
@@ -9,12 +10,14 @@ export * from "./faq";
 export * from "./cta";
 export * from "./seo";
 
+import type { NavLink } from "@/types";
+
 export const NAV_LINKS = [
   { label: "Features", href: "#features" },
   { label: "Pricing", href: "#pricing" },
   { label: "Testimonials", href: "#testimonials" },
   { label: "FAQ", href: "#faq" },
-] as const;
+] as const satisfies readonly NavLink[];
 
 export const FOOTER_LINKS = {
   product: [
@@ -40,14 +43,4 @@ export const FOOTER_LINKS = {
     { label: "Terms", href: "#" },
     { label: "Security", href: "#" },
   ],
-} as const;
-
-export const ANIMATION = {
-  duration: {
-    fast: 0.2,
-    normal: 0.4,
-    slow: 0.6,
-  },
-  ease: [0.21, 0.47, 0.32, 0.98] as const,
-  stagger: 0.08,
 } as const;

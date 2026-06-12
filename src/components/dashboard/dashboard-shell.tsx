@@ -1,28 +1,13 @@
 "use client";
 
-import {
-  BarChart3,
-  Bell,
-  Bot,
-  FileText,
-  GitPullRequest,
-  LayoutDashboard,
-  Search,
-  type LucideIcon,
-} from "lucide-react";
+import { Bell, Bot, Search } from "lucide-react";
 import { DASHBOARD_METRICS, DASHBOARD_NAV_ITEMS } from "@/constants/dashboard";
+import { getIcon } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import type { BaseComponentProps } from "@/types";
 import { ActivityChart, QualityChart } from "./analytics-charts";
 import { SidebarNav } from "./sidebar-nav";
 import { WidgetCard } from "./widget-card";
-
-const mobileIconMap: Record<string, LucideIcon> = {
-  "layout-dashboard": LayoutDashboard,
-  "git-pull-request": GitPullRequest,
-  "file-text": FileText,
-  "bar-chart-3": BarChart3,
-};
 
 interface DashboardShellProps extends BaseComponentProps {
   showHeader?: boolean;
@@ -40,7 +25,7 @@ export function DashboardShell({ className, showHeader = true }: DashboardShellP
         <aside className="hidden w-52 shrink-0 border-b border-border/40 bg-muted/20 p-4 lg:block lg:border-b-0 lg:border-r">
           <div className="mb-6 flex items-center gap-2 px-2">
             <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Bot className="size-4" />
+              <Bot className="size-4" aria-hidden="true" />
             </span>
             <span className="text-sm font-semibold">CodePilot</span>
           </div>
@@ -83,14 +68,14 @@ function DashboardHeader() {
           className="flex size-8 items-center justify-center rounded-lg border border-border/60 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
           aria-label="Search dashboard"
         >
-          <Search className="size-4" />
+          <Search className="size-4" aria-hidden="true" />
         </button>
         <button
           type="button"
           className="relative flex size-8 items-center justify-center rounded-lg border border-border/60 text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
           aria-label="Notifications"
         >
-          <Bell className="size-4" />
+          <Bell className="size-4" aria-hidden="true" />
           <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-primary" />
         </button>
       </div>
@@ -107,7 +92,7 @@ function MobileNavBar() {
       aria-label="Mobile dashboard navigation"
     >
       {mobileItems.map((item) => {
-        const Icon = mobileIconMap[item.icon] ?? Search;
+        const Icon = getIcon(item.icon);
 
         return (
           <button
@@ -117,8 +102,9 @@ function MobileNavBar() {
               "flex flex-1 flex-col items-center gap-1 py-3 text-[10px] font-medium",
               item.active ? "text-primary" : "text-muted-foreground",
             )}
+            aria-current={item.active ? "page" : undefined}
           >
-            <Icon className="size-4" />
+            <Icon className="size-4" aria-hidden="true" />
             {item.label}
           </button>
         );

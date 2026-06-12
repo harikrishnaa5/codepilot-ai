@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { SectionSkeleton } from "@/components/common";
 import {
@@ -5,17 +6,11 @@ import {
   FAQSection,
   FeaturesSection,
   HeroSection,
+  InteractiveDemoSection,
   PricingSection,
   TestimonialsSection,
 } from "@/components/sections";
-
-const InteractiveDemoSection = dynamic(
-  () =>
-    import("@/components/sections/interactive-demo").then((mod) => ({
-      default: mod.InteractiveDemoSection,
-    })),
-  { loading: () => <SectionSkeleton rows={1} /> },
-);
+import { SEO_CONFIG } from "@/constants/seo";
 
 const DashboardPreviewSection = dynamic(
   () =>
@@ -24,6 +19,15 @@ const DashboardPreviewSection = dynamic(
     })),
   { loading: () => <SectionSkeleton rows={1} className="bg-muted/20" /> },
 );
+
+export const metadata: Metadata = {
+  title: SEO_CONFIG.title,
+  description: SEO_CONFIG.description,
+  openGraph: {
+    title: SEO_CONFIG.openGraph.title,
+    description: SEO_CONFIG.openGraph.description,
+  },
+};
 
 export default function HomePage() {
   return (

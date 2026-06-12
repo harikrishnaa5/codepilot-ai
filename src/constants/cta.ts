@@ -8,7 +8,7 @@ export const CTA_SECTION = {
   },
   secondaryCta: {
     label: "Book Demo",
-    href: "#",
+    href: "#cta",
   },
 } as const;
 
