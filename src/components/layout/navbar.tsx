@@ -40,8 +40,8 @@ export function Navbar() {
             <Button variant="ghost" size="sm" className="hidden sm:inline-flex">
               Sign in
             </Button>
-            <Button variant="gradient" size="sm" className="hidden sm:inline-flex">
-              Get Started
+            <Button variant="gradient" size="sm" className="hidden sm:inline-flex" asChild>
+              <Link href="#pricing">Get Started</Link>
             </Button>
             <Button
               variant="ghost"
@@ -76,8 +76,10 @@ export function Navbar() {
               <Button variant="outline" size="sm">
                 Sign in
               </Button>
-              <Button variant="gradient" size="sm">
-                Get Started
+              <Button variant="gradient" size="sm" asChild>
+                <Link href="#pricing" onClick={() => setMobileOpen(false)}>
+                  Get Started
+                </Link>
               </Button>
             </div>
           </div>

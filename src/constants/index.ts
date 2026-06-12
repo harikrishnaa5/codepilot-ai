@@ -1,12 +1,13 @@
+export * from "./site";
 export * from "./hero";
-
-export const SITE_CONFIG = {
-  name: "CodePilot AI",
-  description:
-    "An AI-powered development assistant that helps engineering teams improve code quality, generate documentation, and increase productivity.",
-  url: "https://codepilot.ai",
-  ogImage: "/og-image.png",
-} as const;
+export * from "./features";
+export * from "./interactive-demo";
+export * from "./dashboard";
+export * from "./pricing";
+export * from "./testimonials";
+export * from "./faq";
+export * from "./cta";
+export * from "./seo";
 
 export const NAV_LINKS = [
   { label: "Features", href: "#features" },
@@ -19,14 +20,20 @@ export const FOOTER_LINKS = {
   product: [
     { label: "Features", href: "#features" },
     { label: "Pricing", href: "#pricing" },
-    { label: "Changelog", href: "#" },
-    { label: "Roadmap", href: "#" },
+    { label: "Demo", href: "#demo" },
+    { label: "Dashboard", href: "#dashboard" },
   ],
   company: [
     { label: "About", href: "#" },
     { label: "Blog", href: "#" },
     { label: "Careers", href: "#" },
     { label: "Contact", href: "#" },
+  ],
+  resources: [
+    { label: "Testimonials", href: "#testimonials" },
+    { label: "FAQ", href: "#faq" },
+    { label: "Changelog", href: "#" },
+    { label: "Documentation", href: "#" },
   ],
   legal: [
     { label: "Privacy", href: "#" },

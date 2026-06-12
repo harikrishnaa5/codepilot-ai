@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 
+export { useTypewriter } from "./use-typewriter";
+
 export function useMounted() {
   const [mounted, setMounted] = useState(false);
 
